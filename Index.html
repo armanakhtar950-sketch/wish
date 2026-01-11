@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Nida 🎉</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --primary-color: #ff4081;
+      --secondary-color: #ff85a2;
+      --bg-gradient: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      touch-action: none; /* Prevents browser pull-to-refresh while swiping */
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating background shapes */
+    .bg-shape {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      z-index: 0;
+      animation: float 20s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+      to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      width: 85%;
+      max-width: 380px;
+      border-radius: 30px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+      border: 1px solid rgba(255,255,255,0.3);
+      user-select: none;
+      transition: transform 0.3s ease;
+    }
+
+    .card:active {
+      transform: scale(0.98);
+    }
+
+    #content-wrapper {
+      transition: all 0.4s ease-in-out;
+    }
+
+    .slide-out {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    .slide-in {
+      animation: slideIn 0.5s forwards;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .emoji {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    h1 {
+      color: var(--primary-color);
+      font-size: 1.8rem;
+      margin: 10px 0;
+    }
+
+    p {
+      font-size: 1.15rem;
+      color: #555;
+      line-height: 1.5;
+      min-height: 80px;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #999;
+      margin-top: 10px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+      gap: 10px;
+    }
+
+    button {
+      flex: 1;
+      border: none;
+      padding: 12px;
+      border-radius: 15px;
+      background: var(--primary-color);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e73370;
+      transform: translateY(-2px);
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- Background Shapes -->
+<script>
+  for(let i=0; i<15; i++){
+    let div = document.createElement('div');
+    div.className = 'bg-shape';
+    let size = Math.random() * 50 + 10;
+    div.style.width = size + 'px';
+    div.style.height = size + 'px';
+    div.style.left = Math.random() * 100 + 'vw';
+    div.style.animationDelay = Math.random() * 20 + 's';
+    div.style.animationDuration = (Math.random() * 10 + 10) + 's';
+    document.body.appendChild(div);
+  }
+</script>
+
+<div class="card" id="birthdayCard">
+  <div id="content-wrapper">
+    <div class="emoji" id="emoji">🎉</div>
+    <h1 id="title">Happy Birthday Nida!</h1>
+    <p id="text">Swipe or click to reveal your surprise 😏</p>
+  </div>
+
+  <div class="buttons">
+    <button onclick="prevSlide()">⬅ Prev</button>
+    <button onclick="nextSlide()">Next ➡</button>
+  </div>
+  <div class="hint">Try swiping left or right!</div>
+</div>
+
+<script>
+  const slides = [
+    { emoji: "🎂", title: "Happy Birthday Nida!", text: "To my favorite cousin 💖 Today is all about you!" },
+    { emoji: "😂", title: "Breaking News!", text: "You’re officially one year cooler and even more awesome! 😎" },
+    { emoji: "🍰", title: "Cake Time!", text: "Calories don’t count today. Eat everything and enjoy every bite! 😋" },
+    { emoji: "😏", title: "Cousin Truth", text: "Thanks for all the fun, late-night jokes, and best memories 😂" },
+    { emoji: "🥹", title: "Emotional Alert", text: "I’m so lucky to have you as my cousin and friend 💕" },
+    { emoji: "👑", title: "Queen Vibes", text: "Smart, kind, and beautiful — That's literally YOU 👑" },
+    { emoji: "🎁", title: "My Wish", text: "May your life be full of endless happiness and big success ✨" },
+    { emoji: "💖", title: "From Me", text: "Happy Birthday Nida! Never stop smiling 🥹💖" }
+  ];
+
+  let index = 0;
+  const wrapper = document.getElementById("content-wrapper");
+
+  function showSlide() {
+    // Add transition effect
+    wrapper.classList.remove("slide-in");
+    wrapper.classList.add("slide-out");
+
+    setTimeout(() => {
+      document.getElementById("emoji").textContent = slides[index].emoji;
+      document.getElementById("title").textContent = slides[index].title;
+      document.getElementById("text").textContent = slides[index].text;
+      
+      wrapper.classList.remove("slide-out");
+      wrapper.classList.add("slide-in");
+    }, 250);
+  }
+
+  function nextSlide() {
+    index = (index + 1) % slides.length;
+    showSlide();
+    burstConfetti();
+  }
+
+  function prevSlide() {
+    index = (index - 1 + slides.length) % slides.length;
+    showSlide();
+  }
+
+  // TOUCH/SWIPE LOGIC
+  let touchstartX = 0;
+  let touchendX = 0;
+  const card = document.getElementById('birthdayCard');
+
+  card.addEventListener('touchstart', e => {
+    touchstartX = e.changedTouches[0].screenX;
+  });
+
+  card.addEventListener('touchend', e => {
+    touchendX = e.changedTouches[0].screenX;
+    handleGesture();
+  });
+
+  function handleGesture() {
+    if (touchendX < touchstartX - 50) nextSlide();
+    if (touchendX > touchstartX + 50) prevSlide();
+  }
+
+  // 🎊 ENHANCED CONFETTI
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+  function burstConfetti() {
+    for (let i = 0; i < 30; i++) {
+      particles.push({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        size: Math.random() * 8 + 4,
+        color: `hsl(${Math.random() * 360}, 70%, 60%)`,
+        velX: (Math.random() - 0.5) * 15,
+        velY: (Math.random() - 0.5) * 15,
+        gravity: 0.2,
+        opacity: 1
+      });
+    }
+  }
+
+  function updateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, i) => {
+      p.x += p.velX;
+      p.y += p.velY;
+      p.velY += p.gravity;
+      p.opacity -= 0.01;
+
+      ctx.globalAlpha = p.opacity;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (p.opacity <= 0) particles.splice(i, 1);
+    });
+    requestAnimationFrame(updateConfetti);
+  }
+
+  updateConfetti();
+  window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  // Start with a burst
+  setTimeout(burstConfetti, 500);
+</script>
+
+</body>
+</html>
